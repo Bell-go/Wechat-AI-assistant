@@ -1,50 +1,162 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: INITIAL → 1.0.0
+- Modified principles: N/A (initial creation)
+- Added sections: All principles and sections
+- Removed sections: N/A (initial creation)
+- Templates requiring updates:
+  ✅ .specify/templates/plan-template.md (reviewed, aligned)
+  ✅ .specify/templates/spec-template.md (reviewed, aligned)
+  ✅ .specify/templates/tasks-template.md (reviewed, aligned)
+  ⚠ .specify/templates/checklist-template.md (pending review)
+- Follow-up TODOs: None
+-->
+
+# 微信AI智能助手项目 Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Compliance and Safety (NON-NEGOTIABLE)
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+**绝对禁止黄赌毒内容**：系统严格禁止生成、传播或处理任何涉及色情、赌博、毒品的内容。
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+**防封号优先**：
+- 所有功能设计和实现必须优先考虑账号安全，避免触发微信封号机制
+- 严格控制消息频率（建议<20条/分钟），添加随机延迟模拟真人行为
+- 避免频繁加好友、拉群、批量发送消息等高风险操作
+- 不用于商业营销、骚扰、欺诈等违规用途
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+**内容审查机制**：
+- AI系统提示词必须明确禁止生成黄赌毒内容
+- 实施关键词过滤，拦截敏感词汇
+- 建立回复内容安全检查机制
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+**理由**：这是项目的核心安全要求。违反微信平台规则会导致账号永久封禁，且传播违法内容违反法律法规。
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### II. Account Safety
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+**测试账号使用**：所有开发和测试必须使用微信小号，严禁使用主账号。
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+**账号保护**：
+- 定期检查账号状态，监控异常登录或功能限制
+- 使用非官方协议（Web协议）时必须了解并接受封号风险
+- 配置群聊白名单，避免在陌生群聊中触发自动回复
+- 支持免打扰模式，允许用户选择性关闭自动回复
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+**风险意识**：
+- 项目文档必须明确提示封号风险
+- 用户必须知晓使用后果，责任自负
+- 提供紧急停止机制，发现异常可立即停止服务
+
+**理由**：微信对非官方协议容忍度低，使用主账号风险过高。测试账号可降低风险损失。
+
+### III. Cost Control
+
+**性价比优先**：
+- 主力使用DeepSeek模型（~1元/百万token）
+- 其他模型（Claude、OpenAI等）仅用于对比测试
+- 设置每日对话数量限制和token消耗上限
+
+**资源优化**：
+- 控制上下文窗口大小（建议1000 tokens以内）
+- 避免无效长对话和重复查询
+- 本地存储对话记录，减少重复AI调用
+
+**成本监控**：
+- 记录每次AI调用的token消耗
+- 定期统计API使用量和费用
+- 提供成本告警机制
+
+**理由**：个人学习项目需要控制成本，避免因大量API调用产生意外高额费用。
+
+### IV. Learning-Oriented Design
+
+**简单优先**：
+- 技术选型偏向简单易学的方案（Python + 开源项目）
+- 代码结构清晰，便于阅读和理解
+- 避免过度工程化，遵循YAGNI原则
+
+**渐进式开发**：
+- 从基础功能开始（私聊回复→群聊互动→扩展功能）
+- 支持快速迭代和实验
+- 鼓励基于开源项目二次开发，而非从零开始
+
+**技术栈选择**：
+- Python 3.8+（学习曲线平缓，生态成熟）
+- 基于成熟开源项目（chatgpt-on-wechat）
+- JSON文件存储（简单、无需数据库）
+- Web协议（免费、适合学习）
+
+**理由**：项目定位为个人学习，目标是学习技术而非构建复杂产品。
+
+### V. Data Privacy
+
+**本地存储**：
+- 对话历史仅存储在本地，不上传到第三方服务器
+- API密钥、配置文件等敏感信息妥善保管
+- 不在公开代码仓库中提交密钥和隐私数据
+
+**隐私保护**：
+- 不要求用户提供身份证号、密码等敏感信息
+- 对话内容可用于学习研究，但不得传播他人隐私
+- 定期备份配置和数据
+
+**理由**：保护用户隐私是基本伦理要求，也是法律法规的强制规定。
+
+## Technical Constraints
+
+**协议限制**：使用Web协议（wechat4u/itchat），功能受限但免费，适合学习测试。
+
+**平台要求**：本地部署（个人笔记本），支持Windows/Mac/Linux。
+
+**技术约束**：
+- AI模型必须支持API调用（DeepSeek/Claude/OpenAI）
+- 消息响应延迟应控制在2秒以内（避免用户等待过久）
+- 系统应支持长时间稳定运行（24小时+）
+
+**兼容性**：
+- 支持Python 3.8及以上版本
+- 兼容主流操作系统（Windows 10+, macOS 10.14+, Ubuntu 18.04+）
+
+## Development Workflow
+
+**阶段推进**：
+- 第1周：环境搭建和快速体验（跑起来再说）
+- 第2周：功能测试和熟悉（全面测试功能）
+- 第3周：源码阅读和理解（深入理解原理）
+- 第4周：简单定制和扩展（修改功能满足需求）
+- 第5周+：深度学习和实验（创新应用）
+
+**代码规范**：
+- 遵循PEP 8代码风格（Python项目）
+- 关键功能必须添加注释（中文）
+- 简单功能无需测试（个人学习），核心逻辑建议添加单元测试
+
+**文档要求**：
+- 配置文件必须包含示例和说明
+- 关键配置项必须有中文注释
+- README包含快速启动指南和常见问题
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+**Constitution优先**：本Constitution优先于所有其他开发实践和设计决策。
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**修改流程**：
+- 重大原则修改需要重新评估项目定位
+- 技术细节调整可随需求变更
+- 所有修改应记录版本历史
+
+**合规检查**：
+- 每次功能开发前必须检查是否符合"Compliance and Safety"原则
+- 代码审查必须确认没有引入高风险操作（批量消息、敏感词等）
+- 部署前必须验证成本控制机制有效
+
+**紧急停止**：如果发现账号异常、成本失控或安全问题，必须立即停止服务并排查原因。
+
+**版本管理**：
+- 遵循语义化版本（MAJOR.MINOR.PATCH）
+- MAJOR：重大原则变更、不兼容的架构调整
+- MINOR：新增功能、技术栈升级
+- PATCH：Bug修复、文档更新、优化改进
+
+**Version**: 1.0.0 | **Ratified**: 2026-01-22 | **Last Amended**: 2026-01-22
